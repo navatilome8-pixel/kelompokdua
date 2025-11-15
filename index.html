@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pedagang Alat Kesehatan — Toko</title>
+<style>
+:root{--blue:#0b6efd;--yellow:#ffd43b;--bg:#f4f8ff;--card:#ffffff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#eef6ff);color:#0b2140}
+header{background:linear-gradient(90deg,var(--blue),#2aa6ff);color:white;padding:24px 20px;display:flex;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:20px;letter-spacing:0.6px}
+.tagline{font-size:13px;opacity:0.95}
+
+
+.container{max-width:1100px;margin:24px auto;padding:0 16px}
+.hero{display:flex;gap:20px;align-items:center}
+.hero-card{flex:1;background:var(--card);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(11,110,253,0.08);position:relative;overflow:hidden}
+.wave{position:absolute;right:-40px;top:-40px;width:300px;height:300px;background:radial-gradient(circle at 30% 30%, rgba(255,212,59,0.18), transparent 30%), radial-gradient(circle at 70% 70%, rgba(11,110,253,0.12), transparent 35%);transform:rotate(16deg);}
+.shop-actions{display:flex;gap:12px;align-items:center}
+
+
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:20px}
+.product{background:var(--card);border-radius:12px;padding:12px;box-shadow:0 8px 20px rgba(11,33,64,0.06);border:1px solid rgba(11,110,253,0.04);transform-origin:center;transition:transform .28s ease,box-shadow .28s ease}
+.product:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(11,33,64,0.09)}
+.product h3{margin:8px 0 6px;font-size:16px}
+.price{font-weight:700;color:var(--blue)}
+.actions{display:flex;gap:8px;margin-top:10px}
+.btn{padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+.btn-blue{background:var(--blue);color:white}
+.btn-yellow{background:var(--yellow);color:#073559}
+.btn-ghost{background:transparent;border:1px solid rgba(11,110,253,0.12)}
+.btn-remove{background:#dc3545;color:white;font-size:12px;padding:4px 8px;margin-left:8px;border-radius:4px;border:none;cursor:pointer}
+.btn-remove:hover{background:#c82333}
+
+
+/* Cart */
+aside.cart{position:fixed;right:20px;bottom:20px;width:320px;background:linear-gradient(180deg,#fff,#fbfdff);border-radius:12px;padding:12px;box-shadow:0 18px 40px rgba(11,33,64,0.12);z-index:60}
+aside.cart h4{margin:0 0 8px}
+.cart-list{max-height:220px;overflow:auto;margin:8px 0;padding:6px}
+.cart-item{display:flex;justify-content:space-between;padding:8px;border-radius:8px;align-items:center}
+.cart-total{display:flex;justify-content:space-between;align-items:center;padding-top:8px}
+
+
+/* Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.45);display:none;align-items:center;justify-content:center;z-index:90}
+.modal{background:white;padding:18px;border-radius:12px;max-width:420px;width:92%;box-shadow:0 30px 80px rgba(2,6,23,0.35)}
+
+
+/* reviews */
+.reviews{margin-top:28px;background:linear-gradient(90deg,rgba(11,110,253,0.03),rgba(255,212,59,0.03));padding:14px;border-radius:12px}
+.review-item{padding:8px;border-radius:8px;margin-bottom:8px;background:rgba(255,255,255,0.5)}
+.review-item strong{font-weight:bold;color:var(--blue)}
+
+
+/* footer */
+footer{margin-top:40px;padding:20px;text-align:center;color:#08304a}
+
+
+/* small anims */
+@keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+.logo-bounce{display:inline-block;animation:floaty 3s ease-in-out infinite}
+
+
+/* responsive */
+@media (max-width:800px){aside.cart{right:10px;left:10px;width:auto}}
+</style>
+</head>
+<body>
+<header>
+<div>
+<h1 class="logo-bounce">Pedagang Alat Kesehatan</h1>
+<div class="tagline">Solusi kebutuhan medis Anda — cepat, aman, terpercaya</div>
+</div>
+<div style="display:flex;gap:12px;align-items:center">
+<div style="background:var(--yellow);padding:8px 12px;border-radius:10px;color:#073559;font-weight:600">Kontak: 082214282347</div>
+<button class="btn btn-ghost" onclick="openMaps()">Buka Maps</button>
+</div>
+</header>
+
+<main class="container">
+<section class="hero">
+<div class="hero-card">
+<div class="wave" aria-hidden></div>
+<h2>Selamat datang di Pedagang Alat Kesehatan</h2>
+<div style="margin-top:12px" class="shop-actions">
+<button class="btn btn-blue" onclick="scrollToProducts()">Lihat Produk</button>
+<button class="btn btn-yellow" onclick="openCart()">Keranjang Belanja</button>
+</div>
+</div>
+</section>
+
+<section class="products">
+<div class="product">
+<h3>Masker Medis 3 Ply</h3>
+<div class="price">Rp 50.000</div>
+<div class="actions">
+<button class="btn btn-blue" onclick="addToCart('Masker Medis 3 Ply', 50000)">Tambah ke Keranjang</button>
+<button class="btn btn-ghost" onclick="viewDetails('Masker Medis 3 Ply')">Detail</button>
+</div>
+</div>
+<div class="product">
+<h3>Thermometer Digital</h3>
+<div class="price">Rp 150.000</div>
+<div class="actions">
+<button class="btn btn-blue" onclick="addToCart('Thermometer Digital', 150000)">Tambah ke Keranjang</button>
+<button class="btn btn-ghost" onclick="viewDetails('Thermometer Digital')">Detail</button>
+</div>
+</div>
+<div class="product">
+<h3>Hand Sanitizer 500ml</h3>
+<div class="price">Rp 75.000</div>
+<div class="actions">
+<button class="btn btn-blue" onclick="addToCart('Hand Sanitizer 500ml', 75000)">Tambah ke Keranjang</button>
+<button class="btn btn-ghost" onclick="viewDetails('Hand Sanitizer 500ml')">Detail</button>
+</div>
+</div>
+<div class="product">
+<h3>Stetoskop Klinis</h3>
+<div class="price">Rp 250.000</div>
+<div class="actions">
+<button class="btn btn-blue" onclick="addToCart('Stetoskop Klinis', 250000)">Tambah ke Keranjang</button>
+<button class="btn btn-ghost" onclick="viewDetails('Stetoskop Klinis')">Detail</button>
+</div>
+</div>
+<div class="product">
+<h3>Sarung Tangan Medis</h3>
+<div class="price">Rp 30.000</div>
+<div class="actions">
+<button class="btn btn-blue" onclick="addToCart('Sarung Tangan Medis', 30000)">Tambah ke Keranjang</button>
+<button class="btn btn-ghost" onclick="viewDetails('Sarung Tangan Medis')">Detail</button>
+</div>
+</div>
+<div class="product">
+<h3>Pulse Oximeter</h3>
+<div class="price">Rp 200.000</div>
+<div class="actions">
+<button class="btn btn-blue" onclick="addToCart('Pulse Oximeter', 200000)">Tambah ke Keranjang</button>
+<button class="btn btn-ghost" onclick="viewDetails('Pulse Oximeter')">Detail</button>
+</div>
+</div>
+</section>
+
+<section class="reviews">
+<h3>Ulasan Pelanggan</h3>
+<div class="review-item">
+<p>"Produk alat kesehatan yang saya beli sangat berkualitas dan sesuai dengan deskripsi. Pengiriman juga cepat sekali!" - <strong>Nava Ecaputri H Tilome</strong></p>
+</div>
+<div class="review-item">
+<p>"Harga terjangkau dan pelayanan ramah. Saya puas dengan pembelian thermometer digital di sini." - <strong>Yelen Benedik</strong></p>
+</div>
+<div class="review-item">
+<p>"Toko ini sangat terpercaya. Hand sanitizer yang saya pesan efektif dan aman digunakan." - <strong>Nadira Musa'ad</strong></p>
+</div>
+<div class="review-item">
+<p>"Rekomendasi untuk semua yang butuh alat kesehatan. Stetoskop klinisnya bagus dan akurat." - <strong>Erlyna Pertiwi</strong></p>
+</div>
+<div class="review-item">
+<p>"Pengalaman belanja yang menyenangkan. Sarung tangan medisnya nyaman dan tahan lama." - <strong>Ester Manuputty</strong></p>
+</div>
+<div class="review-item">
+<p>"Pulse oximeter dari toko ini membantu saya memantau kesehatan keluarga. Terima kasih atas layanannya!" - <strong>Hilda Alpiyanti</strong></p>
+</div>
+</section>
+</main>
+
+<aside class="cart" id="cart">
+<h4>Keranjang Belanja</h4>
+<div class="cart-list" id="cart-list">
+<!-- Items will be added here -->
+</div>
+<div class="cart-total">
+<span>Total:</span>
+<span id="cart-total">Rp 0</span>
+</div>
+<button class="btn btn-blue" onclick="checkout()">Checkout</button>
+</aside>
+
+<div class="modal-backdrop" id="modal-backdrop">
+<div class="modal" id="modal">
+<h3 id="modal-title">Detail Produk</h3>
+<p id="modal-description">Deskripsi produk akan muncul di sini.</p>
+<button class="btn btn-blue" onclick="closeModal()">Tutup</button>
+</div>
+</div>
+
+<footer>
+<p>&copy; 2023 Pedagang Alat Kesehatan. Semua hak dilindungi.</p>
+</footer>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addToCart(name, price) {
+    cart.push({ name, price });
+    total += price;
+    updateCart();
+}
+
+function removeFromCart(index) {
+    total -= cart[index].price;
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function updateCart() {
+    const cartList = document.getElementById('cart-list');
+    cartList.innerHTML = '';
+    cart.forEach((item, index) => {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'cart-item';
+        itemDiv.innerHTML = `
+            <span>${item.name}</span>
+            <div>
+                <span>Rp ${item.price.toLocaleString()}</span>
+                <button class="btn-remove" onclick="removeFromCart(${index})">Hapus</button>
+            </div>
+        `;
+        cartList.appendChild(itemDiv);
+    });
+    document.getElementById('cart-total').textContent = `Rp ${total.toLocaleString()}`;
+}
+
+function openCart() {
+    document.getElementById('cart').style.display = 'block';
+}
+
+function scrollToProducts() {
+    document.querySelector('.products').scrollIntoView({ behavior: 'smooth' });
+}
+
+function viewDetails(productName) {
+    const descriptions = {
+        'Masker Medis 3 Ply': 'Masker medis 3 lapis untuk perlindungan maksimal.',
+        'Thermometer Digital': 'Thermometer digital akurat untuk pengukuran suhu tubuh.',
+        'Hand Sanitizer 500ml': 'Hand sanitizer dengan kandungan alkohol 70% untuk kebersihan tangan.',
+        'Stetoskop Klinis': 'Stetoskop berkualitas tinggi untuk pemeriksaan medis.',
+        'Sarung Tangan Medis': 'Sarung tangan lateks bebas bubuk untuk penggunaan medis.',
+        'Pulse Oximeter': 'Alat pengukur kadar oksigen darah dan denyut nadi.'
+    };
+    document.getElementById('modal-title').textContent = productName;
+    document.getElementById('modal-description').textContent = descriptions[productName] || 'Deskripsi tidak tersedia.';
+    document.getElementById('modal-backdrop').style.display = 'flex';
+}
+
+function closeModal() {
+    document.getElementById('modal-backdrop').style.display = 'none';
+}
+
+function checkout() {
+    alert('Fitur checkout belum diimplementasikan. Total: Rp ' + total.toLocaleString());
+}
+
+function openMaps() {
+    window.open('https://maps.app.goo.gl/4PfParBTeJ8SRSwHA?g_st=aw', '_blank');
+}
+</script>
+</body>
+</html>
